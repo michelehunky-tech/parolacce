@@ -5,7 +5,7 @@ export const GAME_COPIED_MESSAGE = 'Copiata la partita negli appunti'
 export const NOT_ENOUGH_LETTERS_MESSAGE = 'Non ci sono abbastanza lettere'
 export const WORD_NOT_FOUND_MESSAGE = 'Parola non presente nel dizionario'
 export const HARD_MODE_ALERT_MESSAGE =
-  'La modalità difficile può essere impostata solo all\'inizio!'
+  "La modalità difficile può essere impostata solo all'inizio!"
 export const CORRECT_WORD_MESSAGE = (solution: string) =>
   `La parola era ${solution}`
 export const WRONG_SPOT_MESSAGE = (guess: string, position: number) =>
