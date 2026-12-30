@@ -29,8 +29,14 @@ export const getStatuses = (
   return charObj
 }
 
-export const getGuessStatuses = (guess: string): CharStatus[] => {
-  const splitSolution = solution.split('')
+// Funziona anche se la parola ha una lunghezza diversa dalla soluzione (è il
+// caso dell'indizio): verde solo se la lettera è nella stessa posizione
+// contando da sinistra, gialla se compare altrove nella soluzione.
+export const getGuessStatuses = (
+  guess: string,
+  target: string = solution
+): CharStatus[] => {
+  const splitSolution = target.split('')
   const splitGuess = guess.split('')
 
   const solutionCharsTaken = splitSolution.map((_) => false)

@@ -19,16 +19,15 @@ import {
   CORRECT_WORD_MESSAGE,
 } from './constants/strings'
 import {
-  MAX_WORD_LENGTH,
   MAX_CHALLENGES,
   ALERT_TIME_MS,
   REVEAL_TIME_MS,
-  GAME_LOST_INFO_DELAY,
 } from './constants/settings'
 import {
   isWordInWordList,
   isWinningWord,
   solution,
+  previousSolution,
   findFirstUnusedReveal,
 } from './lib/words'
 import { addStatsForCompletedGame, loadStats } from './lib/stats'
@@ -146,18 +145,22 @@ function App() {
           setSuccessAlert('')
           setIsStatsModalOpen(true)
         }, ALERT_TIME_MS)
-      }, REVEAL_TIME_MS * MAX_WORD_LENGTH)
+      }, REVEAL_TIME_MS * solution.length)
     }
     if (isGameLost) {
       setTimeout(() => {
         setIsStatsModalOpen(true)
-      }, GAME_LOST_INFO_DELAY)
+      }, (solution.length + 1) * REVEAL_TIME_MS)
     }
   }, [isGameWon, isGameLost])
 
+  // la parola di ieri non è un tentativo, ma le sue lettere colorate valgono
+  // come indizi per la tastiera e per la modalità difficile
+  const hints = [previousSolution, ...guesses]
+
   const onChar = (value: string) => {
     if (
-      currentGuess.length < MAX_WORD_LENGTH &&
+      currentGuess.length < solution.length &&
       guesses.length < MAX_CHALLENGES &&
       !isGameWon
     ) {
@@ -173,7 +176,7 @@ function App() {
     if (isGameWon || isGameLost) {
       return
     }
-    if (!(currentGuess.length === MAX_WORD_LENGTH)) {
+    if (!(currentGuess.length === solution.length)) {
       setIsNotEnoughLetters(true)
       setCurrentRowClass('jiggle')
       return setTimeout(() => {
@@ -193,7 +196,7 @@ function App() {
 
     // enforce hard mode - all guesses must contain all previously revealed letters
     if (isHardMode) {
-      const firstMissingReveal = findFirstUnusedReveal(currentGuess, guesses)
+      const firstMissingReveal = findFirstUnusedReveal(currentGuess, hints)
       if (firstMissingReveal) {
         setIsMissingLetterMessage(firstMissingReveal)
         setIsMissingPreviousLetters(true)
@@ -210,12 +213,12 @@ function App() {
     // chars have been revealed
     setTimeout(() => {
       setIsRevealing(false)
-    }, REVEAL_TIME_MS * MAX_WORD_LENGTH)
+    }, REVEAL_TIME_MS * solution.length)
 
     const winningWord = isWinningWord(currentGuess)
 
     if (
-      currentGuess.length === MAX_WORD_LENGTH &&
+      currentGuess.length === solution.length &&
       guesses.length < MAX_CHALLENGES &&
       !isGameWon
     ) {
@@ -254,6 +257,7 @@ function App() {
         />
       </div>
       <Grid
+        clue={previousSolution}
         guesses={guesses}
         currentGuess={currentGuess}
         isRevealing={isRevealing}
@@ -263,7 +267,7 @@ function App() {
         onChar={onChar}
         onDelete={onDelete}
         onEnter={onEnter}
-        guesses={guesses}
+        guesses={hints}
         isRevealing={isRevealing}
       />
       <InfoModal

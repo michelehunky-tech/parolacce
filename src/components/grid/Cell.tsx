@@ -2,6 +2,15 @@ import { CharStatus } from '../../lib/statuses'
 import classnames from 'classnames'
 import { REVEAL_TIME_MS } from '../../constants/settings'
 import { getStoredIsHighContrastMode } from '../../lib/localStorage'
+import { gridColumns } from '../../lib/words'
+
+// con 6 o 7 colonne le caselle si rimpiccioliscono per stare negli schermi stretti
+const SIZE_CLASSES =
+  gridColumns >= 7
+    ? 'w-11 h-11 text-2xl'
+    : gridColumns === 6
+    ? 'w-12 h-12 text-3xl'
+    : 'w-14 h-14 text-4xl'
 
 type Props = {
   value?: string
@@ -24,7 +33,8 @@ export const Cell = ({
   const isHighContrast = getStoredIsHighContrastMode()
 
   const classes = classnames(
-    'w-14 h-14 border-solid border-2 flex items-center justify-center mx-0.5 text-4xl font-bold rounded dark:text-white',
+    SIZE_CLASSES,
+    'border-solid border-2 flex items-center justify-center mx-0.5 font-bold rounded dark:text-white',
     {
       'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-600':
         !status,

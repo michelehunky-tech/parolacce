@@ -1,4 +1,4 @@
-import { MAX_WORD_LENGTH } from '../../constants/settings'
+import { solution } from '../../lib/words'
 import { Cell } from './Cell'
 
 type Props = {
@@ -8,8 +8,8 @@ type Props = {
 
 export const CurrentRow = ({ guess, className }: Props) => {
   const splitGuess = guess.split('')
-  const emptyCells = Array.from(Array(MAX_WORD_LENGTH - splitGuess.length))
-  const classes = `flex justify-center mb-1 ${className}`
+  const emptyCells = Array.from(Array(solution.length - splitGuess.length))
+  const classes = `flex mb-1 ${className}`
 
   return (
     <div className={classes}>

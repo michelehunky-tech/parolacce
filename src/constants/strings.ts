@@ -1,4 +1,4 @@
-export const GAME_TITLE = process.env.REACT_APP_GAME_NAME!
+export const GAME_TITLE = import.meta.env.VITE_GAME_NAME
 
 export const WIN_MESSAGES = ['Great Job!', 'Awesome', 'Well done!']
 export const GAME_COPIED_MESSAGE = 'Copiata la partita negli appunti'
@@ -12,6 +12,7 @@ export const WRONG_SPOT_MESSAGE = (guess: string, position: number) =>
   `Devi usare la ${guess} nella posizione ${position}`
 export const NOT_CONTAINED_MESSAGE = (letter: string) =>
   `Il tentativo deve contenere la ${letter}`
+export const CLUE_ROW_LABEL = 'La parola di ieri'
 export const ENTER_TEXT = 'Invia'
 export const DELETE_TEXT = 'Cancella'
 export const STATISTICS_TITLE = 'Statistiche'

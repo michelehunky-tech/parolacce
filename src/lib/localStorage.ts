@@ -1,4 +1,4 @@
-const gameStateKey = 'gameState'
+const gameStateKey = 'gameState.v2'
 const highContrastKey = 'highContrast'
 
 type StoredGameState = {
