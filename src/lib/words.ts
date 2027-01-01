@@ -1,26 +1,8 @@
 import { WORDS } from '../constants/wordlist'
-import { VALID_GUESSES } from '../constants/validGuesses'
-import { VALID_GUESSES_6 } from '../constants/validGuesses6'
-import { VALID_GUESSES_7 } from '../constants/validGuesses7'
 import { WRONG_SPOT_MESSAGE, NOT_CONTAINED_MESSAGE } from '../constants/strings'
 import { getGuessStatuses } from './statuses'
 
-// tentativi accettati, per numero di lettere
-const VALID_GUESSES_BY_LENGTH: { [length: number]: string[] } = {
-  5: VALID_GUESSES,
-  6: VALID_GUESSES_6,
-  7: VALID_GUESSES_7,
-}
-
-let validWords: Set<string> | undefined
-
 export const isWordInWordList = (word: string) => {
-  if (!validWords) {
-    validWords = new Set([
-      ...WORDS.filter((w) => w.length === solution.length),
-      ...(VALID_GUESSES_BY_LENGTH[solution.length] ?? []),
-    ])
-  }
   return validWords.has(word.toLowerCase())
 }
 
@@ -79,3 +61,25 @@ export const { solution, previousSolution, solutionIndex, tomorrow } =
 
 // colonne occupate dalla griglia: la riga più lunga tra indizio e soluzione
 export const gridColumns = Math.max(solution.length, previousSolution.length)
+
+// Il dizionario dei tentativi accettati è diviso per numero di lettere: si
+// scarica solo quello che serve per la parola di oggi.
+const loadValidGuesses = async (length: number): Promise<string[]> => {
+  switch (length) {
+    case 5:
+      return (await import('../constants/validGuesses')).VALID_GUESSES
+    case 6:
+      return (await import('../constants/validGuesses6')).VALID_GUESSES_6
+    case 7:
+      return (await import('../constants/validGuesses7')).VALID_GUESSES_7
+    case 8:
+      return (await import('../constants/validGuesses8')).VALID_GUESSES_8
+    default:
+      return []
+  }
+}
+
+const validWords = new Set([
+  ...WORDS.filter((word) => word.length === solution.length),
+  ...(await loadValidGuesses(solution.length)),
+])

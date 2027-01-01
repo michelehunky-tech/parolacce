@@ -10,6 +10,12 @@ import { Keyboard } from './components/keyboard/Keyboard'
 import { InfoModal } from './components/modals/InfoModal'
 import { StatsModal } from './components/modals/StatsModal'
 import { SettingsModal } from './components/modals/SettingsModal'
+import { EasterEgg } from './components/eggs/EasterEgg'
+import {
+  EASTER_EGG_DURATION_MS,
+  EasterEggKind,
+  findEasterEgg,
+} from './lib/easterEggs'
 import {
   GAME_TITLE,
   WIN_MESSAGES,
@@ -67,6 +73,7 @@ function App() {
   )
   const [successAlert, setSuccessAlert] = useState('')
   const [isRevealing, setIsRevealing] = useState(false)
+  const [easterEgg, setEasterEgg] = useState<EasterEggKind | null>(null)
   const [guesses, setGuesses] = useState<string[]>(() => {
     const loaded = loadGameStateFromLocalStorage()
     if (loaded?.solution !== solution) {
@@ -160,6 +167,7 @@ function App() {
 
   const onChar = (value: string) => {
     if (
+      !easterEgg &&
       currentGuess.length < solution.length &&
       guesses.length < MAX_CHALLENGES &&
       !isGameWon
@@ -169,14 +177,30 @@ function App() {
   }
 
   const onDelete = () => {
+    if (easterEgg) {
+      return
+    }
     setCurrentGuess(currentGuess.slice(0, -1))
   }
 
   const onEnter = () => {
-    if (isGameWon || isGameLost) {
+    // durante un easter egg il gioco è in pausa
+    if (easterEgg || isGameWon || isGameLost) {
       return
     }
+
+    // Easter egg: scatta all'invio se il testo contiene una parola chiave, anche
+    // se non è un tentativo valido (in quel caso non mostra l'avviso di errore)
+    const egg = findEasterEgg(currentGuess)
+    if (egg) {
+      setEasterEgg(egg)
+      setTimeout(() => setEasterEgg(null), EASTER_EGG_DURATION_MS)
+    }
+
     if (!(currentGuess.length === solution.length)) {
+      if (egg) {
+        return
+      }
       setIsNotEnoughLetters(true)
       setCurrentRowClass('jiggle')
       return setTimeout(() => {
@@ -186,6 +210,9 @@ function App() {
     }
 
     if (!isWordInWordList(currentGuess)) {
+      if (egg) {
+        return
+      }
       setIsWordNotFoundAlertOpen(true)
       setCurrentRowClass('jiggle')
       return setTimeout(() => {
@@ -298,6 +325,8 @@ function App() {
         isHighContrastMode={isHighContrastMode}
         handleHighContrastMode={handleHighContrastMode}
       />
+
+      <EasterEgg kind={easterEgg} />
 
       <Alert message={NOT_ENOUGH_LETTERS_MESSAGE} isOpen={isNotEnoughLetters} />
       <Alert

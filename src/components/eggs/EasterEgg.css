@@ -1,0 +1,209 @@
+.egg-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  overflow: hidden;
+  /* compare, resta e sfuma poco prima dei 5 secondi */
+  animation: egg-overlay 5s linear both;
+}
+
+.egg-overlay-love {
+  background: rgba(253, 242, 248, 0.35);
+}
+
+@keyframes egg-overlay {
+  0% {
+    opacity: 0;
+  }
+  5%,
+  90% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+.egg-title {
+  position: absolute;
+  top: 26%;
+  left: 0;
+  right: 0;
+  margin: 0;
+  padding: 0 0.15em;
+  text-align: center;
+  font-family: 'Bangers', 'Comic Sans MS', 'Chalkboard SE', cursive;
+  font-weight: 400;
+  line-height: 0.95;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  /* contorno da fumetto: il tratto sta dietro al colore di riempimento */
+  paint-order: stroke fill;
+  -webkit-text-stroke: 0.09em #111827;
+  /* entra di scatto, poi trema come un urlo */
+  animation: egg-pop 0.55s cubic-bezier(0.2, 1.8, 0.4, 1) both,
+    egg-shout 0.45s ease-in-out 0.55s infinite;
+}
+
+.egg-title-love {
+  color: #ff3d8b;
+  font-size: clamp(4rem, 24vw, 11rem);
+  text-shadow: 0.05em 0.06em 0 #111827, 0.09em 0.11em 0 #fde047;
+}
+
+.egg-title-duck {
+  color: #fde047;
+  font-size: clamp(3.4rem, 19vw, 11rem);
+  text-shadow: 0.05em 0.06em 0 #111827, 0.09em 0.11em 0 #f97316;
+  animation-delay: 0.9s, 1.45s;
+}
+
+@keyframes egg-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.1) rotate(-14deg);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) rotate(-5deg);
+  }
+}
+
+@keyframes egg-shout {
+  0%,
+  100% {
+    transform: scale(1) rotate(-5deg);
+  }
+  25% {
+    transform: scale(1.07) rotate(-7deg) translateX(-0.03em);
+  }
+  75% {
+    transform: scale(1.04) rotate(-3deg) translateX(0.03em);
+  }
+}
+
+/* --- pioggia di cuori --- */
+
+.egg-heart {
+  position: absolute;
+  top: 0;
+  line-height: 1;
+  text-shadow: 0 2px 6px rgba(190, 24, 93, 0.25);
+  animation-name: egg-fall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  animation-fill-mode: both;
+}
+
+@keyframes egg-fall {
+  from {
+    transform: translateY(-15vh) rotate(-18deg);
+  }
+  to {
+    transform: translateY(115vh) rotate(22deg);
+  }
+}
+
+/* --- acqua che sale, con la papera --- */
+
+.egg-water {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 46vh;
+  background: rgba(56, 189, 248, 0.78);
+  animation: egg-rise 1.8s cubic-bezier(0.2, 0.8, 0.3, 1) both;
+}
+
+@keyframes egg-rise {
+  from {
+    transform: translateY(calc(100% + 90px));
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+.egg-wave {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 100%;
+  height: 14px;
+  background-repeat: repeat-x;
+  background-size: 56px 14px;
+  margin-bottom: -1px;
+}
+
+.egg-wave-front {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 56 14' preserveAspectRatio='none'%3E%3Cpath d='M0 7 Q14 -3 28 7 T56 7 V14 H0 Z' fill='rgb(56,189,248)' fill-opacity='0.78'/%3E%3C/svg%3E");
+  animation: egg-wave 1.6s linear infinite;
+}
+
+.egg-wave-back {
+  height: 20px;
+  background-size: 72px 20px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 72 20' preserveAspectRatio='none'%3E%3Cpath d='M0 10 Q18 -4 36 10 T72 10 V20 H0 Z' fill='rgb(125,211,252)' fill-opacity='0.7'/%3E%3C/svg%3E");
+  animation: egg-wave-back 2.4s linear infinite;
+}
+
+@keyframes egg-wave {
+  to {
+    background-position-x: 56px;
+  }
+}
+
+@keyframes egg-wave-back {
+  to {
+    background-position-x: -72px;
+  }
+}
+
+.egg-duck-drift {
+  position: absolute;
+  left: 50%;
+  bottom: 100%;
+  width: 120px;
+  margin-left: -60px;
+  margin-bottom: -22px;
+  animation: egg-drift 5s ease-in-out infinite alternate;
+}
+
+.egg-duck {
+  display: block;
+  width: 100%;
+  transform-origin: 50% 80%;
+  animation: egg-bob 1.3s ease-in-out infinite alternate;
+}
+
+@keyframes egg-drift {
+  from {
+    transform: translateX(-22vw);
+  }
+  to {
+    transform: translateX(22vw);
+  }
+}
+
+@keyframes egg-bob {
+  from {
+    transform: translateY(-5px) rotate(-6deg);
+  }
+  to {
+    transform: translateY(4px) rotate(5deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .egg-heart,
+  .egg-wave,
+  .egg-duck,
+  .egg-duck-drift {
+    animation-iteration-count: 1;
+  }
+
+  .egg-title {
+    animation: egg-pop 0.55s both;
+  }
+}

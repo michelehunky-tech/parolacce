@@ -1,6 +1,6 @@
 import { getStatuses } from '../../lib/statuses'
 import { Key } from './Key'
-import { useEffect } from 'react'
+import { useEffect, useRef } from 'react'
 import { ENTER_TEXT, DELETE_TEXT } from '../../constants/strings'
 
 type Props = {
@@ -30,16 +30,22 @@ export const Keyboard = ({
     }
   }
 
+  // Il listener resta sempre lo stesso e legge i gestori più recenti da un ref:
+  // riattaccarlo a ogni render faceva perdere i tasti premuti in rapida
+  // successione, che finivano su un gestore con lo stato vecchio.
+  const handlers = useRef({ onEnter, onDelete, onChar })
+  handlers.current = { onEnter, onDelete, onChar }
+
   useEffect(() => {
     const listener = (e: KeyboardEvent) => {
       if (e.code === 'Enter') {
-        onEnter()
+        handlers.current.onEnter()
       } else if (e.code === 'Backspace') {
-        onDelete()
+        handlers.current.onDelete()
       } else {
         const key = e.key.toUpperCase()
         if (key.length === 1 && key >= 'A' && key <= 'Z') {
-          onChar(key)
+          handlers.current.onChar(key)
         }
       }
     }
@@ -47,7 +53,7 @@ export const Keyboard = ({
     return () => {
       window.removeEventListener('keyup', listener)
     }
-  }, [onEnter, onDelete, onChar])
+  }, [])
 
   return (
     <div>

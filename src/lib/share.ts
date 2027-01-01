@@ -1,6 +1,7 @@
 import { getGuessStatuses } from './statuses'
 import { solutionIndex } from './words'
 import { GAME_TITLE } from '../constants/strings'
+import { MAX_CHALLENGES } from '../constants/settings'
 import { getStoredIsHighContrastMode } from './localStorage'
 
 export const shareStatus = (
@@ -9,9 +10,10 @@ export const shareStatus = (
   isHardMode: boolean
 ) => {
   navigator.clipboard.writeText(
-    `${GAME_TITLE} ${solutionIndex} ${lost ? 'X' : guesses.length}/6${
-      isHardMode ? '*' : ''
-    }\n\n` + generateEmojiGrid(guesses)
+    // la parola di ieri vale come tentativo 1: quelli del giocatore vanno da 2 a 7
+    `${GAME_TITLE} ${solutionIndex} ${lost ? 'X' : guesses.length + 1}/${
+      MAX_CHALLENGES + 1
+    }${isHardMode ? '*' : ''}\n\n` + generateEmojiGrid(guesses)
   )
 }
 

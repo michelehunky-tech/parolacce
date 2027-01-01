@@ -4,12 +4,14 @@ import { REVEAL_TIME_MS } from '../../constants/settings'
 import { getStoredIsHighContrastMode } from '../../lib/localStorage'
 import { gridColumns } from '../../lib/words'
 
-// con 6 o 7 colonne le caselle si rimpiccioliscono per stare negli schermi stretti
+// con più di 5 colonne le caselle si rimpiccioliscono sugli schermi stretti
 const SIZE_CLASSES =
-  gridColumns >= 7
-    ? 'w-11 h-11 text-2xl'
+  gridColumns >= 8
+    ? 'w-10 h-10 text-xl sm:w-14 sm:h-14 sm:text-4xl'
+    : gridColumns === 7
+    ? 'w-11 h-11 text-2xl sm:w-14 sm:h-14 sm:text-4xl'
     : gridColumns === 6
-    ? 'w-12 h-12 text-3xl'
+    ? 'w-12 h-12 text-3xl sm:w-14 sm:h-14 sm:text-4xl'
     : 'w-14 h-14 text-4xl'
 
 type Props = {

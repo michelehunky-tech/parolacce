@@ -4,6 +4,7 @@ import App from './App'
 import { GAME_TITLE } from './constants/strings'
 import { isWordInWordList, previousSolution, solution } from './lib/words'
 import { getGuessStatuses } from './lib/statuses'
+import { findEasterEgg } from './lib/easterEggs'
 import { MAX_CHALLENGES } from './constants/settings'
 import { WORDS } from './constants/wordlist'
 
@@ -64,8 +65,20 @@ test('colora un indizio più corto della soluzione', () => {
   ])
 })
 
-test('le soluzioni hanno 5, 6 o 7 lettere e sono tentativi validi', () => {
-  expect(WORDS.every((w) => /^[a-z]{5,7}$/.test(w))).toBe(true)
+test('le soluzioni hanno da 5 a 8 lettere e sono tentativi validi', () => {
+  expect(WORDS.every((w) => /^[a-z]{5,8}$/.test(w))).toBe(true)
   expect(new Set(WORDS).size).toBe(WORDS.length)
   expect(isWordInWordList(solution)).toBe(true)
+})
+
+test('riconosce le parole chiave degli easter egg dentro il testo inserito', () => {
+  expect(findEasterEgg('AMORE')).toBe('love')
+  expect(findEasterEgg('CHIAMO')).toBe('love')
+  expect(findEasterEgg('LOVE')).toBe('love')
+  expect(findEasterEgg('CUORE')).toBe('love')
+  expect(findEasterEgg('PATO')).toBe('duck')
+  expect(findEasterEgg('PAPERO')).toBe('duck')
+  expect(findEasterEgg('PAPERA')).toBe('duck')
+  expect(findEasterEgg('TAVOLO')).toBeNull()
+  expect(findEasterEgg('')).toBeNull()
 })

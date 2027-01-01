@@ -10,13 +10,14 @@ export const InfoModal = ({ isOpen, handleClose }: Props) => {
   return (
     <BaseModal title="Come giocare" isOpen={isOpen} handleClose={handleClose}>
       <p className="text-sm text-gray-500 dark:text-gray-300">
-        Indovina la parola del giorno in 6 tentativi. Può essere di 5, 6 o 7
-        lettere: te lo dice la larghezza della griglia.
+        Indovina la parola del giorno. Può avere da 5 a 8 lettere: te lo dice la
+        larghezza della griglia.
       </p>
       <p className="text-sm text-gray-500 dark:text-gray-300">
-        Sopra la griglia trovi la parola di ieri, già colorata: è un indizio
-        gratuito e non conta come tentativo. Può avere un numero di lettere
-        diverso dalla parola di oggi: le posizioni si contano da sinistra.
+        Sopra la griglia trovi la parola di ieri, già colorata: è il tentativo
+        numero 1, ed è gratis. I tuoi vanno dal 2 al 7. Può avere un numero di
+        lettere diverso dalla parola di oggi: le posizioni si contano da
+        sinistra.
       </p>
       <p className="text-sm text-gray-500 dark:text-gray-300">
         Dopo ogni tentativo, i colori delle tessere cambiano per mostrarti
